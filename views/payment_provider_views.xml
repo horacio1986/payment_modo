@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_modo_form" model="ir.ui.view">
+        <field name="name">payment.provider.modo.form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='configuration']" position="inside">
+                <group
+                    string="MODO PCT Online — Configuración"
+                    colspan="2"
+                >
+                    <group string="Datos del Comercio">
+                        <field name="modo_merchant_id"
+                               placeholder="Ej: merchant-123456"/>
+                        <field name="modo_account_cbu"
+                               placeholder="22 dígitos CBU o CVU"/>
+                    </group>
+                    <group string="Certificados mTLS"
+                           groups="base.group_system">
+                        <field name="modo_cert_pem"
+                               widget="text"
+                               placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"
+                               style="font-family:monospace; font-size:11px;"/>
+                        <field name="modo_key_pem"
+                               widget="text"
+                               placeholder="-----BEGIN PRIVATE KEY-----&#10;...&#10;-----END PRIVATE KEY-----"
+                               style="font-family:monospace; font-size:11px;"/>
+                        <div class="alert alert-info" colspan="2">
+                            <strong>Importante:</strong>
+                            Certificados provistos por MODO al completar la integración como Merchant.
+                        </div>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

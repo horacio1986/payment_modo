@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Template del portal de pagos MODO PCT Online.
+        Hereda payment.form (Odoo 18) para mostrar el QR
+        debajo del selector de método de pago.
+    -->
+    <template id="modo_pct_payment_form" inherit_id="payment.form">
+        <xpath expr="//div[@id='o_payment_form_options']" position="after">
+
+            <!-- Solo mostrar si hay rendering_values con QR generado -->
+            <t t-if="rendering_values and rendering_values.get('qr_b64')">
+
+                <div class="o_modo_qr_container text-center mt-4 p-4 border rounded bg-light">
+
+                    <!-- Título -->
+                    <h5 class="fw-bold mb-1">Pagá con tu banco</h5>
+                    <p class="text-muted small mb-3">
+                        Escaneá el QR con la app de tu banco
+                        (Galicia, BBVA, Santander, Naranja X, Ualá, y más)
+                    </p>
+
+                    <!-- Imagen QR -->
+                    <div class="d-inline-block p-2 bg-white border rounded mb-3">
+                        <img
+                            t-att-src="'data:image/png;base64,' + rendering_values['qr_b64']"
+                            style="width:220px; height:220px; display:block;"
+                            alt="Código QR MODO"
+                        />
+                    </div>
+
+                    <!-- Vencimiento -->
+                    <t t-if="rendering_values.get('expires_at')">
+                        <p class="text-muted small mb-2">
+                            Válido hasta:
+                            <strong>
+                                <span t-esc="rendering_values['expires_at']"/>
+                            </strong>
+                        </p>
+                    </t>
+
+                    <!-- Spinner de espera (el JS lo reemplaza al confirmar) -->
+                    <div id="modo_payment_status" class="mt-2">
+                        <span class="spinner-border spinner-border-sm text-primary me-1"
+                              role="status">
+                            <span class="visually-hidden">Esperando...</span>
+                        </span>
+                        <span class="text-muted small">
+                            Esperando confirmación del pago...
+                        </span>
+                    </div>
+
+                    <!-- Error: oculto por defecto, JS lo muestra si el pago falla -->
+                    <div id="modo_payment_error" class="alert alert-danger mt-3 d-none">
+                        El pago fue rechazado o cancelado.
+                        <a href="" class="alert-link ms-1">Intentar nuevamente</a>
+                    </div>
+
+                    <!-- Data attributes para el JS de polling (invisible) -->
+                    <div
+                        id="modo_status_poller"
+                        t-att-data-payment-id="rendering_values['payment_id']"
+                        t-att-data-tx-ref="rendering_values.get('tx_ref', '')"
+                        style="display:none;"
+                    />
+
+                </div>
+            </t>
+
+        </xpath>
+    </template>
+</odoo>
